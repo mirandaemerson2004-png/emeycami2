@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Camila & Emerson — 365 Días Contigo</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) + Plus Jakarta Sans + Fira Code + Caveat (Handwritten) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FFFDF9',        // Crema marfil cálido suave
+            'canvas-soft': '#FDF6F0',   // Crema melocotón muy sutil
+            card: '#FFFFFF',
+            blush: {
+              50: '#FFF5F6',          // Rosa blanquecino ultra suave
+              100: '#FDECEF',         // Crema rosita pastel
+              200: '#FCD8DF',         // Rosa bebé suave
+              300: '#F8B6C4',         // Rosa algodón de azúcar
+              400: '#EE889F',         // Rosa romántico dulce
+              500: '#DF607E',         // Rosa acento cálido
+              600: '#C74263',         // Rosa profundo elegante
+            },
+            rosewood: '#DF607E',      // Rosa dulce equilibrado
+            'rosewood-light': '#F8B6C4',
+            'rosewood-soft': '#FDECEF',
+            wine: '#A23B55',
+            ink: '#3D3133',           // Chocolate ceniza suave (cálido, no negro duro)
+            'ink-muted': '#7D6A6D',   // Tono topo/marrón suave
+            sand: '#F2E4E1',          // Borde crema-rosita suave
+            accent: '#F3B59B'         // Melocotón pastel
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Fira Code"', 'monospace'],
+            hand: ['"Caveat"', 'cursive'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    ::selection {
+      background-color: #F8B6C4;
+      color: #3D3133;
+    }
+    
+    .polaroid {
+      box-shadow: 0 10px 25px -5px rgba(223, 96, 126, 0.08), 0 8px 12px -6px rgba(61, 49, 51, 0.04);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 20px 30px -10px rgba(223, 96, 126, 0.22);
+    }
+
+    /* Modo Diseñadora: Guías visuales y comentarios CSS */
+    body.designer-mode {
+      background-image: 
+        linear-gradient(to right, rgba(223, 96, 126, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(223, 96, 126, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dev-annotation {
+      display: none;
+    }
+    body.designer-mode .dev-annotation {
+      display: inline-flex;
+    }
+    body.designer-mode section, body.designer-mode article {
+      outline: 1.5px dashed rgba(223, 96, 126, 0.35);
+      position: relative;
+    }
+
+    .letter-paper {
+      transform-origin: top center;
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #imageModal.active {
+      display: flex;
+    }
+  </style>
+</head>
+
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-blush-200 selection:text-ink transition-colors duration-300">
+
+  <!-- PANTALLA DE BIENVENIDA / OVERLAY DIFUMINADO (ENTRADA EMOCIONAL) -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-canvas/85 backdrop-blur-2xl transition-all duration-1000">
+    <div class="relative max-w-lg w-full bg-white/95 border border-sand rounded-3xl p-8 sm:p-12 text-center shadow-2xl space-y-6">
+      
+      <!-- Icono decorativo -->
+      <div class="w-16 h-16 mx-auto rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-rosewood shadow-sm">
+        <i data-lucide="sparkles" class="w-8 h-8 animate-pulse"></i>
+      </div>
+
+      <!-- Badge de fecha -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blush-50 border border-blush-200 text-rosewood text-xs font-mono">
+        <i data-lucide="heart" class="w-3.5 h-3.5 fill-rosewood"></i>
+        <span>Camila & Emerson • 05.12.2025</span>
+      </div>
+
+      <!-- Pregunta principal -->
+      <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold leading-tight">
+        Hola, mi niña hermosa... <br>
+        <span class="text-rosewood italic font-normal">¿Estás lista para viajar por nuestros recuerdos?</span>
+      </h2>
+
+      <p class="text-ink-muted text-sm sm:text-base font-light leading-relaxed">
+        Preparé este rinconcito con todo mi amor para celebrar nuestro primer año juntos. 
+      </p>
+
+      <div class="text-[11px] font-mono text-ink-muted/80 flex items-center justify-center gap-1.5 pt-1">
+        <i data-lucide="headphones" class="w-3.5 h-3.5 text-rosewood"></i>
+        <span>(Te recomiendo subir el volumen o usar audífonos 🎧)</span>
+      </div>
+
+      <!-- Botón de Inicio -->
+      <div class="pt-2">
+        <button id="startJourneyBtn" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-rosewood hover:bg-wine text-white font-serif text-lg tracking-wide shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 flex items-center justify-center gap-3 mx-auto">
+          <span>Sí, comenzar el viaje</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-canvas/85 border-b border-sand">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-rosewood animate-pulse"></span>
+        <span class="font-serif text-xl tracking-wide font-semibold text-rosewood">Camila & Emerson</span>
+        <span class="hidden sm:inline text-xs font-mono text-ink-muted">· 05.12.2025</span>
+      </div>
+
+      <div class="flex items-center space-x-3 sm:space-x-4">
+        <!-- Botón Música: Perfect - Ed Sheeran -->
+        <button id="musicToggle" class="px-3.5 py-1.5 rounded-full bg-white border border-sand hover:border-rosewood text-ink-muted hover:text-rosewood transition shadow-sm flex items-center gap-2 text-xs font-medium" title="Reproducir 'Perfect' - Ed Sheeran">
+          <i data-lucide="music" class="w-4 h-4 text-rosewood animate-pulse"></i>
+          <span id="musicLabel">🎵 Perfect — Ed Sheeran</span>
+        </button>
+
+        <!-- Easter Egg: Switch Modo Diseñadora -->
+        <button id="designerToggle" class="px-3.5 py-1.5 rounded-full bg-blush-100 border border-blush-300 hover:border-rosewood text-rosewood text-xs font-mono font-medium flex items-center gap-1.5 transition shadow-sm" title="Activa anotaciones de diseño para Camila">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+          <span>Modo Diseñadora <span id="designerStatus" class="font-bold">OFF</span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AUDIO DE FONDO: Perfect de Ed Sheeran -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- Soporta ambos nombres por si Windows ocultó la extensión -->
+    <source src="perfect.mp3" type="audio/mpeg">
+    <source src="perfect.mp3.mp3" type="audio/mpeg">
+    <source src="images/perfect.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[95vh] flex flex-col justify-center items-center text-center px-6 pt-28 pb-16 overflow-hidden">
+    
+    <div class="dev-annotation absolute top-20 left-8 bg-rosewood text-white text-[11px] font-mono px-2 py-0.5 rounded shadow">
+      &lt;HeroSection recipient="Camila Guerra" author="Emerson Miranda" distance="12h (Valdivia - Santiago)" /&gt;
+    </div>
+
+    <!-- Badge elegante -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-sand shadow-sm text-xs text-rosewood font-mono tracking-wider mb-6 uppercase">
+      <i data-lucide="heart" class="w-3.5 h-3.5 fill-rosewood text-rosewood"></i>
+      <span>Primer Aniversario • 05 de Diciembre</span>
+    </div>
+
+    <!-- Título principal -->
+    <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-tight text-ink max-w-4xl leading-[1.08] mb-6">
+      365 días contigo, <br>
+      <span class="italic font-normal text-rosewood">nuestro libro abierto.</span>
+    </h1>
+
+    <p class="max-w-xl text-base sm:text-lg text-ink-muted leading-relaxed font-light mb-10">
+      Para la diseñadora web más talentosa y la dueña de mi corazón. Diez capítulos de amor, complicidad, risas y la certeza de que este libro apenas comienza.
+    </p>
+
+    <!-- FOTO HERO PRINCIPAL DESTACADA -->
+    <div class="w-full max-w-md mx-auto mb-12">
+      <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-1deg]">
+        <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-50 shadow-inner cursor-pointer" onclick="openModal('images/foto-15.jpg', 'Tú y yo, siempre juntitos')">
+          <img src="images/foto-15.jpg" alt="Camila y Emerson" class="w-full h-full object-cover">
+        </div>
+        <div class="pt-3 px-2 flex justify-between items-center">
+          <span class="font-hand text-2xl text-rosewood font-semibold">Tú y yo, siempre juntitos ✨</span>
+          <span class="font-mono text-[10px] text-ink-muted uppercase">365 DÍAS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTADOR DE TIEMPO REAL -->
+    <div class="w-full max-w-2xl bg-white/95 backdrop-blur border border-sand rounded-2xl p-6 sm:p-8 shadow-sm mb-12">
+      <div class="text-xs font-mono uppercase tracking-widest text-ink-muted mb-4 flex items-center justify-center gap-2">
+        <i data-lucide="clock" class="w-3.5 h-3.5 text-rosewood"></i>
+        <span>Contando cada segundo a tu lado</span>
+      </div>
+
+      <div class="grid grid-cols-4 gap-3 sm:gap-6 text-center">
+        <div class="p-3 bg-blush-50/70 rounded-xl border border-blush-200">
+          <div id="days" class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-rosewood">365</div>
+          <div class="text-[11px] sm:text-xs font-mono uppercase text-ink-muted mt-1">Días</div>
+        </div>
+        <div class="p-3 bg-blush-50/70 rounded-xl border border-blush-200">
+          <div id="hours" class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink">00</div>
+          <div class="text-[11px] sm:text-xs font-mono uppercase text-ink-muted mt-1">Horas</div>
+        </div>
+        <div class="p-3 bg-blush-50/70 rounded-xl border border-blush-200">
+          <div id="minutes" class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-ink">00</div>
+          <div class="text-[11px] sm:text-xs font-mono uppercase text-ink-muted mt-1">Minutos</div>
+        </div>
+        <div class="p-3 bg-blush-50/70 rounded-xl border border-blush-200">
+          <div id="seconds" class="font-serif text-3xl sm:text-4xl md:text-5xl font-semibold text-rosewood">00</div>
+          <div class="text-[11px] sm:text-xs font-mono uppercase text-ink-muted mt-1">Segundos</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de Scroll -->
+    <a href="#historia" class="inline-flex flex-col items-center text-xs font-mono text-ink-muted hover:text-rosewood transition gap-2">
+      <span>RECORRER NUESTRA HISTORIA</span>
+      <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce text-rosewood"></i>
+    </a>
+  </section>
+
+
+  <!-- LÍNEA DE TIEMPO / 10 CAPÍTULOS NARRATIVOS -->
+  <main id="historia" class="max-w-5xl mx-auto px-6 py-16 space-y-32">
+
+    <!-- CAPÍTULO 1: VALORANT & EL COMIENZO -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 right-0 bg-blush-400 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Matchmaking: Lobby Valorant -> Forever */
+      </div>
+
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-23.jpg', 'Tú en tu silla rosita, donde todo comenzó')">
+            <img src="images/foto-23.jpg" alt="Camila en su setup gamer" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Tú en tu silla rosita, donde todo empezó a sonar a nosotros.
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 order-1 md:order-2 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 01 • EL ORIGEN INESPERADO</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Cómo una partida cambió mi vida
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Quién hubiera pensado que entrar a jugar Valorant terminaría siendo el mejor regalo de mi vida. Tú estabas con tu amiga, yo con mi amigo; y entre rondas, risas y charlas por el chat de voz, nació una conexión inexplicable.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Desde ese primer día construimos una complicidad preciosa que creció poquito a poco. Nos fuimos enamorando de manera tan natural y genuina que hasta el día de hoy sigues haciéndome el hombre más feliz del mundo.
+        </p>
+        
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “Empezó como una partida casual, y terminó siendo la victoria más linda de mi vida.”
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 2: SANTIAGO & COLACIÓN -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 left-0 bg-blush-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* WaitTime: 3 hours; Value: Looking at her eyes */
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 02 • SANTIAGO</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Tres horas, unas flores y tu hora de colación
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Me fui a Santiago a quedarme en casa de mis amigos solo por una razón: poder verte por fin. Llegué casi tres horas antes a tu lugar de trabajo; caminé todo ese rato buscando el ramo de flores perfecto para ti y sintiendo unos nervios gigantes en el pecho.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          A pesar de que no encontramos el local donde íbamos a almorzar, decidiste pasar tu hora de colación conmigo. Compramos algo rico y recuerdo clarito que <strong>te hacía preguntas solo para contemplar tu carita mientras me hablabas</strong>.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Cuando llegó el momento de despedirte frente a tu trabajo, te dije lo mucho que te amaba. Ese día supe que mi corazón ya era tuyo para siempre.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “Te hacía preguntas solo para mirar tu carita mientras me hablabas.”
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-03.jpg', 'Juntitos un día más admirando tus ojitos')">
+            <img src="images/foto-03.jpg" alt="Camila y Emerson juntos" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Juntitos un día más admirando tus ojitos ✨
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 3: CUATRO DÍAS Y EL SÍ (EL CONTRATO DE AMOR) -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 right-0 bg-rosewood text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Contract: Emerson & Camila = 05/12/2025 */
+      </div>
+
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-1.5deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-39.jpg', 'Nuestra acta oficial de matrimonio: 05 de Diciembre del 2025')">
+            <img src="images/foto-39.jpg" alt="Acta de Matrimonio simbólica Camila y Emerson" class="w-full h-full object-contain bg-white">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Nuestra acta oficial: 05 de Diciembre del 2025 💍
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 order-1 md:order-2 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 03 • OFICIALMENTE NOVIOS</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Cuatro días y un salto de fe
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Fueron cuatro días seguidos viviendo experiencias completamente nuevas para mí: convivir, dormir juntos, despertar viéndote a los ojos y enamorarnos todavía más con cada minuto compartido.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Quizás no fue el momento más planificado de película, pero fue la primera vez que tomé todo el valor del mundo para abrirte mi corazón y pedirte formalmente que seas mi pareja.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Sellamos nuestra promesa de amarnos en las buenas y en las malas. Y ese 5 de diciembre se convirtió en la fecha más hermosa de nuestro calendario.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “No hacía falta una escena perfecta; bastaba con mirarte y saber que eras tú.”
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 4: APOYO EN EL CUMPLEAÑOS Y HOSPITAL -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 left-0 bg-blush-600 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Unconditional love: presence in the hardest times */
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 04 • REFUGIO Y AMOR REAL</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          En mis días difíciles, tú fuiste mi paz
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Para mi cumpleaños número 22, atravesé uno de los momentos más duros mentalmente con la hospitalización de mi mamá. Mi mente estaba cansada y el dolor pesaba mucho.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Y ahí estuviste tú: sin pensarlo dos veces, decidiste venir a quedarte conmigo. Acompañaste a mi mamá en la clínica, estuviste a mi lado día y noche, me llenaste de abrazos, me trajiste una tortita de cumpleaños hermosa y convertiste la angustia en calma.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Ahí entendí la grandeza de tu corazón. El amor verdadero se demuestra cuando las cosas son difíciles, y tú fuiste mi refugio.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “Gracias por quedarte a mi lado cuando más necesitaba recordar que no estaba solo.”
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[1.5deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-02.jpg', 'Tú junto a mi mamá en el hospital al atardecer, pura luz')">
+            <img src="images/foto-02.jpg" alt="Camila en el hospital acompañando a la mamá de Emerson" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Tú junto a nosotros en el hospital, siendo pura luz 🤍
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 5: LOS MONITOS DE PLASTILINA -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 right-0 bg-emerald-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* crafts: handmade = love + plasticine */
+      </div>
+
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-34.jpg', 'Nuestras creaciones de plastilina que viajaron a Valdivia')">
+            <img src="images/foto-34.jpg" alt="Figuras de plastilina Mike Wazowski y ranitas" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Nuestros monitos: Mike, las ranitas y el recuerdo en Valdivia 🐸
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 order-1 md:order-2 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 05 • NUESTRAS CREACIONES</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Horas de risas y plastilina
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Qué bonito es recordar esa tarde donde pasamos horas enteras modelando plastilina. Nos reímos hasta que nos dolió la guatita, concentrados en hacer cada detalle lo mejor posible: el Mike Wazowski, las ranitas en su estanque, los honguitos y los erizos.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Nos quedaron preciosos, pero lo más lindo de todo fue lo que significaron. Esos mismos monitos viajaron conmigo de regreso a Valdivia y hoy siguen en mi habitación, recordándome cada día lo mágico que es jugar y crear contigo.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “No eran solo figuras de colores; eran horas de pura complicidad que aún decoran mi pieza.”
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 6: LA CAMA, EL TRABAJO Y LOS DOS GATITOS -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 left-0 bg-purple-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* refuge: depression = healed by her & the cats */
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 06 • NUESTRO PEQUEÑO MUNDO</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Los cuatro en la cama: mi mayor refugio
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Uno de los momentos más significativos para mí —aunque para ti parezca algo cotidiano— es verte acostada en mi cama, ya sea concentrada diseñando en tu computador o simplemente descansando juntos.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Y luego, ver llegar a los dos niños gatitos a meterse silenciosos entre nosotros mientras dormíamos. Esos momentos fueron y son vitales en mi vida: tanto ellos como tú marcaron mi camino frente a la depresión, me devolvieron la felicidad y me enseñaron la paz más pura.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “Tú y los dos gatitos fueron la luz que espantó mis sombras. Estar los cuatro es mi hogar.”
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-16.jpg', 'Tú trabajando en la cama con el michi descansando al lado')">
+            <img src="images/foto-16.jpg" alt="Camila trabajando en la cama con el gato" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Tú diseñando y el michi acompañándonos 🐾💻
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 7: LOS DÍAS EN EL CAMPO (LO MÁS CERQUITA DE VIVIR JUNTOS) -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 right-0 bg-amber-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Dream: living together; Distance: 12h conquered */
+      </div>
+
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-1.5deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-13.jpg', 'Caminatas por el río y la naturaleza en el campo')">
+            <img src="images/foto-13.jpg" alt="Camila caminando junto al río y humedal en el campo" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Caminatas por el río y el aire libre en el campo 🌿
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 order-1 md:order-2 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 07 • EL CAMPO Y LA ILUSIÓN</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Lo más cerquita de vivir juntos
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Estar separados por 12 horas de viaje es una de las pruebas más difíciles de la vida, pero las ganas de estar juntos siempre fueron más fuertes. Esos días en el campo a solas fueron un ensayo perfecto de nuestro gran sueño: vivir juntos.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Aun con las pequeñas diferencias o discusiones normales del día a día, cada instante fue oro puro: el paseo en moto, las caminatas al lado del río, las fotitos bajo los árboles, las noches en silencio y los amaneceres contigo. 
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “Esos días me confirmaron lo que siempre he querido: despertar a tu lado todos los días de mi vida.”
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 8: LA CAMINATA POR EL LAGO EN PLACILLA -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 left-0 bg-blue-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Location: Placilla; Nature & Ducks & Us */
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 08 • PLACILLA</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          La caminata del lago, patitos y pececitos
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Nuestra caminata por la laguna en Placilla fue simplemente mágica. Desde el minuto en que salimos de tu casa caminando hasta llegar al estanque con los patitos y los pececitos nadando en el agua.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Todo en ese paseo fluyó con una belleza única: las historias que nos contamos, la sesión de fotos improvisada entre los senderos y, por encima de todo, el regalo de caminar de la mano en medio de la naturaleza como dos enamorados sin prisas.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “La calma del agua, el aire fresco y tu mano apretando la mía.”
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-36.jpg', 'Nuestra caminata al aire libre, tú con el pinche en la boca y riendo')">
+            <img src="images/foto-36.jpg" alt="Caminata al aire libre en Placilla" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Trekking, risas y tú arreglándote el pelo 🌲❤️
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 9: EL PIE DE LIMÓN -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 right-0 bg-yellow-500 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Recipe: Lemon pie + grinding cookies with love */
+      </div>
+
+      <div class="md:col-span-5 order-2 md:order-1">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[-2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-01.jpg', 'Tú en la cocina con los limones preparando el pie más rico')">
+            <img src="images/foto-01.jpg" alt="Camila preparando el pie de limón con limones en la mesa" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            Tú en mi casita con los limones para el pie 🍋🥧
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 order-1 md:order-2 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 09 • TU RECETA FAVORITA</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Moliendo galletas y el pie de limón
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          En aquellos días difíciles en mi casita mientras mi mamá seguía hospitalizada, tuvimos un momento que atesoro con todo el corazón: acompañarte a hacer una de las cosas que más disfrutas en el mundo, tu riquísimo pie de limón.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Tuve la suerte de ayudarte moliendo las galletas, viéndote ponerle tanto cariño a cada ingrediente y contemplando tu carita de felicidad mientras cocinabas. Probarlo juntos y luego compartirlo con mi familia fue un momento absolutamente inolvidable.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “No hay nada más dulce en este mundo que verte sonreír en mi cocina.”
+          </div>
+        </div>
+      </div>
+    </article>
+
+
+    <!-- CAPÍTULO 10: LA DISTANCIA Y LAS DESPEDIDAS -->
+    <article class="relative grid md:grid-cols-12 gap-8 sm:gap-12 items-center">
+      <div class="dev-annotation absolute -top-4 left-0 bg-red-400 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        /* Tears: every departure; Love: unstoppable */
+      </div>
+
+      <div class="md:col-span-7 space-y-4">
+        <div class="inline-flex items-center gap-2 font-mono text-xs text-rosewood font-medium tracking-wide">
+          <span class="w-6 h-px bg-rosewood"></span>
+          <span>CAPÍTULO 10 • EL DOLOR Y LA PROMESA</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink font-semibold">
+          Las lágrimas de cada despedida
+        </h2>
+        <p class="text-ink-muted leading-relaxed font-light text-base sm:text-lg">
+          Este capítulo no habla de paseos perfectos, sino del peso real de nuestro amor. Cada vez que un viaje terminaba, se venía encima la angustia de saber que pasarían semanas o meses sin poder tocarte ni abrazarte.
+        </p>
+        <p class="text-ink-muted leading-relaxed font-light">
+          Lloré todas y cada una de las veces que nos tocó despedirnos en el terminal. Saber que no te tendría entre mis brazos se sentía desgarrador, pero jamás permitimos que los kilómetros nos vencieran. Cada lágrima fue la prueba más pura de lo mucho que te amo y de que vale la pena luchar por nosotros.
+        </p>
+
+        <div class="pt-2">
+          <div class="p-4 rounded-xl bg-white border border-sand text-base font-serif italic text-ink border-l-4 border-l-rosewood shadow-sm">
+            “La distancia solo nos enseñó que un segundo en tus brazos vale semanas enteras de espera.”
+          </div>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-sand rotate-[2deg]">
+          <div class="aspect-[4/5] rounded-xl overflow-hidden bg-blush-100 relative group cursor-pointer" onclick="openModal('images/foto-30.jpg', 'En el terminal esperando el bus, con el corazón apretado pero lleno de amor')">
+            <img src="images/foto-30.jpg" alt="Despedida en el terminal de buses Flixbus" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 px-1 text-center font-hand text-xl text-rosewood font-medium">
+            En el terminal: viajar 12 horas siempre valdrá la pena 🚌💔
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+
+  <!-- SECCIÓN ESPECIAL: NUESTRO LIBRO ABIERTO (EL MENSAJE PROMETIDO) -->
+  <section class="max-w-4xl mx-auto px-6 py-16">
+    <div class="relative bg-gradient-to-br from-blush-50 via-white to-blush-100/70 border border-blush-200 rounded-3xl p-8 sm:p-14 text-center shadow-md overflow-hidden">
+      
+      <div class="dev-annotation absolute top-4 left-6 bg-rosewood text-white text-[10px] font-mono px-2 py-0.5 rounded">
+        &lt;OpenBook status="writing_forever" /&gt;
+      </div>
+
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-blush-100 text-rosewood mb-6 shadow-sm">
+        <i data-lucide="book-open" class="w-7 h-7"></i>
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-5xl text-ink font-semibold mb-6">
+        Una página más de un libro que nunca se cerrará
+      </h2>
+
+      <div class="max-w-2xl mx-auto space-y-4 font-serif text-lg sm:text-xl text-ink-muted leading-relaxed font-light">
+        <p>
+          Esta página web no es el final de nada: es solo una hoja más en el libro infinito de nuestras vidas. 
+        </p>
+        <p>
+          Un libro que siempre estará abierto, con sus tapas listas para sumar más viajes, más risas, más amaneceres juntos y más anécdotas compartidas. Y si algún día el viento sopla fuerte, estas palabras y estas fotos quedarán aquí como el testimonio más hermoso e imborrable del amor inmenso que nos unió.
+        </p>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-blush-200/80 inline-block">
+        <span class="font-hand text-3xl text-rosewood font-bold">Por todas las páginas que nos quedan por escribir juntos ✨</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ILUSTRACIÓN ESPECIAL EN LA CAMA -->
+  <section class="max-w-4xl mx-auto px-6 py-8">
+    <div class="bg-blush-100/60 border border-blush-200 rounded-3xl p-6 sm:p-10 text-center">
+      <div class="max-w-md mx-auto mb-6">
+        <div class="polaroid bg-white p-4 rounded-2xl border border-blush-200 rotate-[-1deg]">
+          <div class="aspect-[3/4] rounded-xl overflow-hidden shadow-inner cursor-pointer" onclick="openModal('images/foto-29.jpg', 'Dormir a tu lado es mi lugar favorito en el mundo')">
+            <img src="images/foto-29.jpg" alt="Ilustración Camila y Emerson" class="w-full h-full object-cover">
+          </div>
+          <div class="pt-3 text-center font-hand text-2xl text-rosewood font-semibold">
+            Dormir a tu lado es mi lugar favorito en el mundo ☁️
+          </div>
+        </div>
+      </div>
+      <p class="font-serif italic text-lg sm:text-xl text-ink max-w-xl mx-auto">
+        “Entre tus brazos encontré el hogar que no sabía que estaba buscando.”
+      </p>
+    </div>
+  </section>
+
+
+  <!-- NUESTRA GALERÍA POLAROID INTERACTIVA (BENTO GRID CON MOMENTOS REALES) -->
+  <section class="max-w-6xl mx-auto px-6 py-20">
+    <div class="text-center max-w-xl mx-auto mb-14">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blush-100 text-rosewood text-xs font-mono mb-3">
+        <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+        <span>Nuestros Recuerdos Favoritos</span>
+      </div>
+      <h2 class="font-serif text-4xl sm:text-5xl text-ink font-semibold mb-3">
+        Un pedacito de nosotros
+      </h2>
+      <p class="text-ink-muted font-light text-base">
+        Cada foto guarda una risa, una aventura, un abrazo y un motivo más para amarte.
+      </p>
+    </div>
+
+    <!-- Grid de Polaroids -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Foto 1: Camila diseñando -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-18.jpg', 'Mi diseñadora web favorita en su hábitat')">
+          <img src="images/foto-18.jpg" alt="Camila diseñando" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Mi diseñadora favorita ✨</p>
+      </div>
+
+      <!-- Foto 2: Con el michi -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-04.jpg', 'Nosotros y el michi consentido')">
+          <img src="images/foto-04.jpg" alt="Con el gatito" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Los tres juntitos 🐾</p>
+      </div>
+
+      <!-- Foto 3: Skincare divertido -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-1deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-10.jpg', 'Tarde de mascarillas y risas')">
+          <img src="images/foto-10.jpg" alt="Mascarillas" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Skincare en pareja 🧖‍♀️🧖‍♂️</p>
+      </div>
+
+      <!-- Foto 4: Besito tierno -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[1.5deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-11.jpg', 'Besitos que reinician la vida')">
+          <img src="images/foto-11.jpg" alt="Beso" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Besito de amor puro ❤️</p>
+      </div>
+
+      <!-- Foto 5: Torta 22 cumpleaños -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[1deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-09.jpg', 'Mi tortita de 22 años hecha con amor')">
+          <img src="images/foto-09.jpg" alt="Torta Flork 22 años" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Torta 22 de mi niña 🎂</p>
+      </div>
+
+      <!-- Foto 6: Johnny Rockets -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-35.jpg', 'Johnny Rockets con cielo rosado de fondo')">
+          <img src="images/foto-35.jpg" alt="Johnny Rockets" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Mirándote enamorado 🌇</p>
+      </div>
+
+      <!-- Foto 7: Flores de Santiago -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[1.5deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-06.jpg', 'El ramo con sticker Te Amo que busqué por 3 horas en Santiago')">
+          <img src="images/foto-06.jpg" alt="El ramo de flores" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Las flores de Santiago 🌸</p>
+      </div>
+
+      <!-- Foto 8: En el cine / zapatos -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-1.5deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-31.jpg', 'Zapatitos combinados en el cine')">
+          <img src="images/foto-31.jpg" alt="Zapatos en el cine" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Zapatitos en el cine 🍒</p>
+      </div>
+
+      <!-- Foto 9: Valparaíso mirando el mar -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[1.5deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-37.jpg', 'Mirador de Valparaíso')">
+          <img src="images/foto-37.jpg" alt="Valparaíso" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Paseo en Valparaíso 🌊</p>
+      </div>
+
+      <!-- Foto 10: En el campo de verde -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-14.jpg', 'Tú en el campo con tu chalequito verde')">
+          <img src="images/foto-14.jpg" alt="Camila en el campo" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Hermosa en el campo 🌾</p>
+      </div>
+
+      <!-- Foto 11: Zapatillas en el pastito -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-21.jpg', 'Caminando juntos')">
+          <img src="images/foto-21.jpg" alt="Zapatillas en el pasto" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Paso a pasito juntos 🌿</p>
+      </div>
+
+      <!-- Foto 12: Tatuaje del conejito -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-1deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-40.jpg', 'El conejito que nos acompaña')">
+          <img src="images/foto-40.jpg" alt="Tatuaje conejito" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">En la piel para siempre 🐰</p>
+      </div>
+
+      <!-- Foto 13: Manos entrelazadas -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[1.5deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-08.jpg', 'Nuestras manos entrelazadas')">
+          <img src="images/foto-08.jpg" alt="Manos juntas" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Tomados de la mano 💍</p>
+      </div>
+
+      <!-- Foto 14: Gatito dando besito -->
+      <div class="polaroid bg-white p-3 rounded-2xl border border-sand rotate-[-2deg]">
+        <div class="aspect-square rounded-xl overflow-hidden bg-blush-50 cursor-pointer" onclick="openModal('images/foto-05.jpg', 'El michi dándote cariño')">
+          <img src="images/foto-05.jpg" alt="Michi besando a Camila" class="w-full h-full object-cover">
+        </div>
+        <p class="font-hand text-lg text-rosewood pt-2.5 text-center">Amor gatuno 🐱</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN DESIGN TOKENS -->
+  <section class="max-w-4xl mx-auto px-6 py-12">
+    <div class="bg-white border border-sand rounded-3xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-center justify-between border-b border-sand pb-4 mb-6">
+        <div class="flex items-center gap-2">
+          <i data-lucide="palette" class="w-5 h-5 text-rosewood"></i>
+          <h3 class="font-mono text-xs tracking-wider uppercase text-ink font-semibold">Design System // Nuestra Paleta Oficial</h3>
+        </div>
+        <span class="text-[11px] font-mono text-rosewood font-medium">Camila & Emerson · v1.0.0</span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-3.5 rounded-2xl bg-canvas border border-sand">
+          <div class="h-14 rounded-xl bg-[#DF607E] mb-2.5 shadow-sm"></div>
+          <div class="font-mono text-xs font-semibold text-ink">#DF607E</div>
+          <div class="text-[10px] font-mono text-ink-muted">Rosa dulce principal</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-canvas border border-sand">
+          <div class="h-14 rounded-xl bg-[#F8B6C4] mb-2.5 shadow-sm"></div>
+          <div class="font-mono text-xs font-semibold text-ink">#F8B6C4</div>
+          <div class="text-[10px] font-mono text-ink-muted">Algodón de azúcar</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-canvas border border-sand">
+          <div class="h-14 rounded-xl bg-[#FDECEF] mb-2.5 border border-sand"></div>
+          <div class="font-mono text-xs font-semibold text-ink">#FDECEF</div>
+          <div class="text-[10px] font-mono text-ink-muted">Crema rosita suave</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-canvas border border-sand">
+          <div class="h-14 rounded-xl bg-[#FFFDF9] mb-2.5 border border-sand"></div>
+          <div class="font-mono text-xs font-semibold text-ink">#FFFDF9</div>
+          <div class="text-[10px] font-mono text-ink-muted">Marfil cálido y paz</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECCIÓN CARTA INTERACTIVA / EL 5 DE DICIEMBRE -->
+  <section class="max-w-3xl mx-auto px-6 py-20 text-center">
+    
+    <div class="dev-annotation mb-4 bg-rosewood text-white text-[10px] font-mono px-2 py-0.5 rounded">
+      &lt;LoveLetter recipient="Camila" date="05/12/2026" /&gt;
+    </div>
+
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blush-100 text-rosewood text-xs font-mono mb-4">
+      <i data-lucide="mail-open" class="w-3.5 h-3.5"></i>
+      <span>Mensaje Especial del 5 de Diciembre</span>
+    </div>
+
+    <h2 class="font-serif text-4xl sm:text-5xl text-ink font-semibold mb-4">
+      Una carta para ti, Camila
+    </h2>
+    <p class="text-ink-muted font-light max-w-md mx-auto mb-8 text-base">
+      Diseñaste interfaces hermosas para el mundo, pero este rinconcito en la web fue creado con una sola inspiración: tú.
+    </p>
+
+    <!-- Botón / Sobre para abrir -->
+    <div id="envelopeWrapper" class="relative max-w-xl mx-auto">
+      <button id="openLetterBtn" class="group relative px-8 py-4 rounded-2xl bg-rosewood hover:bg-wine text-white font-serif text-lg tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-3 mx-auto">
+        <i data-lucide="heart" class="w-5 h-5 fill-white group-hover:scale-125 transition"></i>
+        <span>Toca aquí para abrir tu carta</span>
+      </button>
+
+      <!-- Contenido de la carta -->
+      <div id="letterContent" class="hidden mt-8 bg-white border border-sand rounded-3xl p-8 sm:p-12 text-left shadow-2xl relative overflow-hidden letter-paper">
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-blush-300 via-rosewood to-blush-200"></div>
+        
+        <div class="flex justify-between items-center text-xs font-mono text-ink-muted mb-8 pb-3 border-b border-sand">
+          <span>Para: <strong>Camila Guerra</strong></span>
+          <span>5 de Diciembre, 2026</span>
+        </div>
+
+        <h3 class="font-serif text-3xl font-semibold text-rosewood mb-6">
+          Hola, Camila:
+        </h3>
+
+        <div class="space-y-4 font-serif text-base sm:text-lg text-ink leading-relaxed font-light">
+          <p>
+            Sé que últimamente no hemos atravesado nuestros días más bonitos y que estos momentos nos han dolido mucho, pero quiero escribirte esta carta mirando más allá de la tormenta, con el corazón completamente abierto y siendo lo más sincero posible contigo.
+          </p>
+          <p>
+            Hace exactamente un año tomé la decisión más importante de mi vida, impulsado por un amor y unos sentimientos tan inmensos que nunca antes había conocido. Por primera vez compartí mi vida entera con la persona que más amo en este mundo, y esa persona eres tú. Desde el primer segundo en que me atreví a confesarte lo que sentía, supe que eras tú con quien quería caminar, crecer y construir una vida entera.
+          </p>
+          <p>
+            Eres tú quien me ha regalado esa confianza, esa ternura y ese amor incondicional que me sostiene. A tu lado descubrí lo que significa amar de verdad; aprendí lo hermoso que es convivir y compartir el día a día con la persona que valoro con mi vida. Aunque la vida a veces nos la puso cuesta arriba y nos separaron 12 horas de distancia, jamás dejamos de elegirnos, porque lo nuestro es lo más valioso que tengo y daría todo por seguir eligiéndote el resto de mis días.
+          </p>
+          <p>
+            Contigo viví tantas primeras veces y aprendí todo lo que sé sobre el amor. Sé que muchas veces te he dado dolores de cabeza y reconozco con humildad mis errores en lo que hoy nos cuesta tanto, pero cuando miro este primer año juntos, mi único deseo es sanar, mejorar cada día por nosotros y poder vivir muchos años más a tu lado.
+          </p>
+          <p>
+            Sé que tal vez no he podido darte los regalos más caros ni los viajes más lujosos, pero te entrego mi corazón entero, sin reservas ni condiciones. Quizás parezca algo sencillo frente a todo lo que mereces, pero es literalmente todo lo que soy y todo lo que tengo, y mi único propósito siempre será hacerte inmensamente feliz.
+          </p>
+          <p class="font-semibold text-rosewood pt-2 text-xl">
+            Gracias por este primer año, mi niña hermosa. Por todas nuestras risas, nuestras noches, nuestros sueños y por enseñarme a amar así. Te amo hoy y siempre.
+          </p>
+          
+          <div class="pt-6 border-t border-sand/60 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <div class="font-hand text-2xl text-rosewood">
+              Con todo mi corazón para ti ❤️
+            </div>
+            <div class="font-mono text-xs text-ink-muted text-right">
+              De: <strong>Emerson Miranda</strong><br>
+              <span class="text-[11px] text-ink-muted/80">Tuyo en cada paso del camino</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="border-t border-sand py-8 text-center text-xs font-mono text-ink-muted">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span>Camila & Emerson • 05.12.2025 – 05.12.2026</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-rosewood">
+        <span>Diseñado con amor y maquetado solo para ti</span>
+        <i data-lucide="heart" class="w-3.5 h-3.5 fill-rosewood"></i>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- MODAL LIGHTBOX PARA VER FOTOS EN GRANDE -->
+  <div id="imageModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeModal()">
+    <div class="relative max-w-2xl max-h-[90vh] bg-white rounded-2xl p-3 border border-sand shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeModal()" class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-rosewood text-white flex items-center justify-center shadow-lg hover:scale-110 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="modalImg" src="" alt="Foto ampliada" class="max-h-[75vh] w-auto mx-auto rounded-xl object-contain">
+      <p id="modalCaption" class="text-center font-hand text-2xl text-rosewood pt-3"></p>
+    </div>
+  </div>
+
+
+  <!-- SCRIPTS DE INTERACTIVIDAD -->
+  <script>
+    lucide.createIcons();
+
+    // 0. Pantalla de bienvenida difuminada / Iniciar viaje
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    const startJourneyBtn = document.getElementById('startJourneyBtn');
+
+    if (startJourneyBtn && welcomeOverlay) {
+      startJourneyBtn.addEventListener('click', () => {
+        // Desvanecer el fondo difuminado suavemente
+        welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          welcomeOverlay.classList.add('hidden');
+        }, 1000);
+
+        // Iniciar la música "Perfect" de Ed Sheeran automáticamente con el clic
+        if (!isPlaying) {
+          audio.play().then(() => {
+            isPlaying = true;
+            musicLabel.innerText = "⏸ Pausar 'Perfect'";
+            musicBtn.classList.add('bg-blush-100', 'text-rosewood', 'border-rosewood');
+          }).catch(e => {
+            console.log('Audio autoplay info:', e);
+          });
+        }
+
+        // Confeti de bienvenida en tonos suaves
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.5 },
+          colors: ['#DF607E', '#F8B6C4', '#FDECEF', '#FCD8DF', '#F3B59B']
+        });
+      });
+    }
+
+    // 1. Contador de tiempo exacto
+    const startDate = new Date('2025-12-05T00:00:00');
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = now - startDate;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('days').innerText = String(days).padStart(3, '0');
+        document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
+      }
+    }
+    setInterval(updateCounter, 1000);
+    updateCounter();
+
+    // 2. Control de Música: "Perfect" de Ed Sheeran
+    const musicBtn = document.getElementById('musicToggle');
+    const audio = document.getElementById('bgMusic');
+    const musicLabel = document.getElementById('musicLabel');
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicLabel.innerText = "⏸ Pausar 'Perfect'";
+          musicBtn.classList.add('bg-blush-100', 'text-rosewood', 'border-rosewood');
+        }).catch(e => {
+          console.log('Audio play info:', e);
+        });
+      } else {
+        audio.pause();
+        isPlaying = false;
+        musicLabel.innerText = "🎵 Perfect — Ed Sheeran";
+        musicBtn.classList.remove('bg-blush-100', 'text-rosewood', 'border-rosewood');
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // 3. Easter Egg: Modo Diseñadora
+    const designerBtn = document.getElementById('designerToggle');
+    const designerStatus = document.getElementById('designerStatus');
+    let isDesignerMode = false;
+
+    designerBtn.addEventListener('click', () => {
+      isDesignerMode = !isDesignerMode;
+      document.body.classList.toggle('designer-mode', isDesignerMode);
+      designerStatus.innerText = isDesignerMode ? 'ON' : 'OFF';
+      
+      if (isDesignerMode) {
+        designerBtn.classList.add('bg-rosewood', 'text-white');
+        designerBtn.classList.remove('bg-blush-100', 'text-rosewood');
+      } else {
+        designerBtn.classList.remove('bg-rosewood', 'text-white');
+        designerBtn.classList.add('bg-blush-100', 'text-rosewood');
+      }
+    });
+
+    // 4. Apertura de la Carta + Confeti en tonos rosita pastel
+    const openLetterBtn = document.getElementById('openLetterBtn');
+    const letterContent = document.getElementById('letterContent');
+
+    openLetterBtn.addEventListener('click', () => {
+      letterContent.classList.remove('hidden');
+      openLetterBtn.classList.add('hidden');
+      
+      confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: { y: 0.6 },
+        colors: ['#DF607E', '#F8B6C4', '#FDECEF', '#FCD8DF', '#F3B59B']
+      });
+
+      if (!isPlaying) {
+        audio.play().then(() => {
+          isPlaying = true;
+          musicLabel.innerText = "⏸ Pausar 'Perfect'";
+          musicBtn.classList.add('bg-blush-100', 'text-rosewood', 'border-rosewood');
+        }).catch(() => {});
+      }
+
+      letterContent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // 5. Modal Lightbox para fotos
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+
+    function openModal(src, caption) {
+      modalImg.src = src;
+      modalCaption.innerText = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
